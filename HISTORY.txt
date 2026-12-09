@@ -1,0 +1,29 @@
+HISTORY
+=======
+
+2.1.0 (2026-12-09)
+==================
+
+Added
+
+* The contact form keeps bots out without a captcha, as django-lfs's registration does: a honeypot field
+  ``lfs-check``, hidden from people, and a signed start time in the hidden field ``started``. A message with the
+  honeypot filled in, without a valid start time, or sent sooner than 3 seconds after the form was shown is refused
+  with "Your message could not be sent. Please try again." and no mail is sent; every refusal is logged as a warning
+  with its reason, without the visitor's data. Both fields are added in ``ContactForm.__init__`` and checked in
+  ``ContactForm.clean``, so a form set with ``LFS_CONTACT_FORM`` that subclasses ``ContactForm`` is protected too, as
+  long as its own ``clean`` calls ``super().clean()``. A theme that renders the form's fields one by one must render
+  ``lfs-check`` and ``started`` as well.
+* A pytest-django test setup (dependency group ``dev``); the tests run in a venv with django-lfs, such as lfs-dev's.
+
+Changed
+
+* The contact mail leaves out the fields ``lfs-check`` and ``started``.
+* The URLs end with a slash like every other LFS URL: ``contact/`` and ``contact-form-sent/``. With ``APPEND_SLASH``
+  (Django's default) the old ``/contact`` and ``/contact-form-sent`` redirect permanently to them, so existing links
+  keep working; a form posted to the old address is not sent, so templates should use ``{% url 'lfs_contact_form' %}``.
+
+2.0.0
+=====
+
+* Packaged with ``pyproject.toml``; requires Python 3.12 and Django 5.2.
