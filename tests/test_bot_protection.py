@@ -9,12 +9,10 @@ import time
 import pytest
 from django import forms
 from django.core import mail, signing
-from django.core.management import call_command
 from django.test import Client
 from django.urls import reverse
 from django.utils import translation
 
-from lfs.core.models import Shop
 from lfs_contact.forms import ContactForm
 
 pytestmark = pytest.mark.django_db
@@ -27,16 +25,6 @@ class PhoneContactForm(ContactForm):
     """A shop's own contact form, as hoehne-contact-form has: the standard one plus a required phone number."""
 
     phone = forms.CharField(label="Phone")
-
-
-@pytest.fixture(autouse=True)
-def shop(db: None) -> Shop:
-    """The default shop, with an address that gets the contact mails."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    shop = Shop.objects.get()
-    shop.notification_emails = "shop@example.invalid"
-    shop.save()
-    return shop
 
 
 def shown_start(client: Client) -> str:
