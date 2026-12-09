@@ -33,6 +33,10 @@ msgstr "Betreff"
 msgid "Message"
 msgstr "Nachricht"
 
+#: forms.py:86
+msgid "Your message could not be sent. Please try again."
+msgstr "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+
 #: utils.py:21
 msgid "New message"
 msgstr "Neue Nachricht"

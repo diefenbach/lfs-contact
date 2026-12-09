@@ -32,3 +32,18 @@ include = ["lfs_contact*"]
 
 [tool.setuptools.dynamic]
 version = { attr = "lfs_contact.__version__" }
+
+# The tests need django-lfs, which this package does not depend on (see above): run them in a venv that has it,
+# such as lfs-dev's (its bin/test does), with this checkout first on the path.
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "pytest-django>=4.9,<5",
+    "pytest-mock>=3.14,<4",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--nomigrations"
