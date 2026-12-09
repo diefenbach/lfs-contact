@@ -1,15 +1,19 @@
 import datetime
 
 from django.core.mail import EmailMultiAlternatives
+from django.http import HttpRequest
 from django.template.loader import render_to_string
 from django.utils.translation import gettext as _
 
 import lfs.core.utils
+from lfs_contact.forms import PROTECTION_FIELDS, ContactForm
 
 
-def send_contact_mail(request, form, template="lfs/mail/contact_mail.html"):
+def send_contact_mail(request: HttpRequest, form: ContactForm, template: str = "lfs/mail/contact_mail.html") -> None:
     """Sends an internal mail after a customer as submit the standard contact
     form.
+
+    The mail lists every field of the form except the subject, a captcha and the fields that keep bots out.
     """
     shop = lfs.core.utils.get_default_shop()
     subject = form.cleaned_data.get("subject", "").strip()
@@ -22,7 +26,7 @@ def send_contact_mail(request, form, template="lfs/mail/contact_mail.html"):
 
     fields = []
     for field_name, field in form.fields.items():
-        if field_name in ["subject", "captcha"]:
+        if field_name in ["subject", "captcha", *PROTECTION_FIELDS]:
             continue
         fields.append({"label": _(field.label.title()), "value": form.cleaned_data.get(field_name)})
 
